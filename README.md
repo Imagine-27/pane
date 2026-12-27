@@ -1,3 +1,5 @@
+[![GitProof: Cryptographically Sealed](https://gitproof.legendrail.com/badge.svg)](https://gitproof.legendrail.com)
+
 <p align="center">
   <img src="desktop/build/appicon.png" width="112" alt="Grok Pane">
 </p>
