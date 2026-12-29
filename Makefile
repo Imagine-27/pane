@@ -23,7 +23,7 @@ ifeq ($(UNAME),Linux)
   endif
 endif
 
-.PHONY: all build install run agent agent-restart app open remote desktop desktop-app icon test test-ui clean deploy desktop-linux desktop-linux-amd64 desktop-linux-arm64 qemu-binfmt ios android
+.PHONY: all build install run agent agent-restart app open remote desktop desktop-app icon test test-ui clean deploy desktop-linux desktop-linux-amd64 desktop-linux-arm64 qemu-binfmt ios android architecture-pictures
 
 # make run            pane on :7420 — no agent spawn, no browser tab
 # make agent          grok agent serve on :2419 (same secret as pane)
@@ -35,6 +35,7 @@ endif
 # make deploy         bump patch, commit, tag, push (BUMP=minor|major)
 # make ios            boot Simulator, install Grok Pane, load http://127.0.0.1:7420
 # make android        print how to build the Android app
+# make architecture-pictures  typed labels (<name>.typ) onto the drawings (<name>-base.jpg)
 
 BUMP ?= patch
 
@@ -42,6 +43,14 @@ all: build
 
 build:
 	go build -o $(BIN) .
+
+# Needs typst, and sips of macOS.
+architecture-pictures:
+	@command -v typst >/dev/null 2>&1 || { echo >&2 "typst is not installed: brew install typst"; exit 1; }
+	@set -e; for b in docs/architecture/diagrams/*-base.jpg; do n="$${b%-base.jpg}"; \
+		typst compile --ppi 72 "$$n.typ" "$$n.tmp.png"; \
+		sips -s format jpeg -s formatOptions 85 "$$n.tmp.png" --out "$$n.jpg" >/dev/null; rm "$$n.tmp.png"; \
+		echo "--> $$n.jpg"; done
 
 install: build
 	install -d $(PREFIX)/bin
