@@ -253,6 +253,10 @@ make run ARGS='-cwd .'
 
 ## Tailscale (another machine)
 
+![Pane, the agent and the files on one machine; a laptop and a phone show only a window through Tailscale](docs/architecture/diagrams/pane-local-and-remote.jpg)
+
+Everything on the green platform is one machine: the files, the agent and the pane server. The desktop app and the browser are windows to the pane server and show it a token; the server shows the agent a secret. Pane asks Allow or Deny before a command, but only if Grok is not set to always approve. Sessions run side by side, each with its own folder. A laptop or a phone reaches pane through Tailscale and is only a window. The road to the public internet is closed: never use `tailscale funnel`.
+
 On the **machine that has the project and Grok**:
 
 ```bash
